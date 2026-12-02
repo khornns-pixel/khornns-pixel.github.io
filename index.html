@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ketely Hornns | Engenharia de Software</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+       :root {
+            --bg-color: #181211;          /* Marrom café profundo */
+            --card-bg: #241a18;          /* Mogno escuro e aconchegante para os cartões */
+            --primary: #b3596f;          /* Vinho bordô mais vivo */
+            --primary-hover: #cf6b83;    /* Vinho claro ao passar o rato */
+            --text-main: #f2e9e4;        /* Creme claro para leitura perfeita */
+            --text-muted: #b8a59f;       /* Tom acinzentado outonal */
+            --border-color: #3d2b27;     /* Borda sutil em tom de terra */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+    body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Luz ambiente difusa de outono no fundo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(179, 89, 111, 0.25) 0%, rgba(224, 159, 99, 0.06) 45%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Folhas secas a cair */
+        .leaf {
+            position: fixed;
+            top: -10%;
+            color: #e09f63;
+            opacity: 0.5;
+            font-size: 14px;
+            pointer-events: none;
+            z-index: 2;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.5; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+      .container {
+            width: 100%;
+            max-width: 1050px; /* Aumentámos a largura geral do site */
+            background: transparent;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .cv-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .cv-btn:hover {
+            background-color: var(--primary-hover);
+            transform: scale(1.05);
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .profile-pic-container {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            border: 2px dashed var(--primary);
+            padding: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+
+        .profile-pic-container:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+    .profile-pic-container {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    border: 2px dashed var(--primary);
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Garante que nada sai de dentro do círculo */
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+        .badge {
+            display: inline-block;
+            background-color: #f0e1e6;
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        /* Efeito do cursor a piscar na máquina de escrever */
+        .typed-cursor {
+            color: var(--primary);
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 480px;
+            margin: 0 auto 25px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(138, 59, 82, 0.08);
+        }
+
+       .project-img {
+            width: 100%;
+            height: auto; /* Deixa a imagem assumir a altura natural dela sem cortar */
+            max-height: 450px; /* Podes ajustar este limite se quiseres que fique ainda mais comprida */
+            border-radius: 12px;
+            object-fit: contain; /* Garante que a imagem inteira aparece sem ser esmagada */
+            margin-bottom: 15px;
+            background-color: #1c1413;
+            display: block;
+            border: 1px dashed var(--border-color);
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background-color: rgba(224, 159, 99, 0.2); /* Fundo em tom de cobre translúcido */
+            color: #f2e9e4;                             /* Texto creme claro, super legível */
+            border: 1px solid rgba(224, 159, 99, 0.4);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.2s;
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            text-decoration: underline;
+        }
+
+        /* Assistente Virtual Flutuante */
+        .chat-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+        }
+
+        .chat-btn {
+            background-color: var(--primary);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(138, 59, 82, 0.3);
+            transition: transform 0.3s, background 0.3s;
+            border: none;
+        }
+
+        .chat-btn:hover {
+            transform: scale(1.1);
+            background-color: var(--primary-hover);
+        }
+
+        .chat-box {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 300px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 20px;
+            display: none;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        
+        .chat-box.active {
+            display: block;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .chat-close {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .chat-messages {
+        font-size: 0.85rem;
+        color: #2b1d18;
+        margin-bottom: 22px; /* Aumentámos de 15px para 22px para afastar dos botões */
+    }
+
+      .chat-messages {
+        color: #2b1d18 !important;
+    }
+    
+    .chat-messages strong,
+    .chat-messages span {
+        color: #2b1d18 !important;
+    }
+
+        .chat-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chat-option-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .chat-option-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        footer {
+        text-align: center;
+        padding: 60px 20px 40px !important;
+        border-top: 1px solid var(--border-color);
+        margin-top: 60px;
+    }
+
+    .footer-logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 30px;
+    }
+
+    .footer-logo span {
+        color: var(--text-muted);
+    }
+
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px; /* Espaço vertical entre GitHub e Instagram */
+        margin-bottom: 40px; /* Espaço entre os links e os direitos reservados */
+    }
+
+    .footer-links a {
+        color: var(--text-main) !important;
+        text-decoration: none !important; /* Tira o sublinhado e a cor roxa */
+        font-size: 1rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px; /* Espaço entre o ícone e o texto */
+        transition: color 0.2s, transform 0.2s;
+    }
+
+    .footer-links a i {
+        font-size: 1.2rem;
+    }
+
+    .footer-links a:hover {
+        color: var(--primary) !important;
+        transform: translateX(4px);
+    }
+
+    .footer-copy, .footer-dev {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin: 6px 0;
+    }
+
+        /* Tags interativas e clicáveis */
+        .tag {
+            background-color: rgba(224, 159, 99, 0.15);
+            color: #f2e9e4;
+            border: 1px solid rgba(224, 159, 99, 0.3);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tag:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Caixa de detalhes interativa da tecnologia */
+        .tech-info-box {
+            margin-top: 15px;
+            padding: 14px 18px;
+            background-color: rgba(18, 14, 13, 0.6);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 10px 10px 0;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tech-info-box.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+       /* Secção "Quem Sou Eu" em duas colunas bem dimensionadas */
+        .about-section {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr; /* Dá mais espaço confortável para o texto à esquerda */
+            gap: 50px;
+            align-items: start;
+            margin-bottom: 60px;
+        }
+
+        .about-left .small-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .about-left h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: var(--text-main);
+        }
+
+        .about-left h2 span {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .about-left p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        /* Cartão lateral de Formação */
+        .about-right .card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .formation-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .formation-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .formation-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .formation-icon {
+            background-color: rgba(179, 89, 111, 0.15);
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .formation-details h3 {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 3px;
+        }
+
+        .formation-details p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Grelha de Estatísticas / Blocos inferiores */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* Responsivo para telemóveis */
+        @media (max-width: 768px) {
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+   .cursor-flower {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            user-select: none;
+            /* Efeito de brilho suave ao redor da flor */
+            text-shadow: 0 0 8px currentColor, 0 0 15px rgba(255, 228, 230, 0.6);
+            animation: flowerFloat 1.3s ease-out forwards;
+        }
+
+        @keyframes flowerFloat {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg) scale(0.7);
+            }
+            40% {
+                opacity: 0.95;
+                transform: translate(calc(var(--drift-x) * 0.4), 12px) rotate(calc(var(--rot) * 0.4)) scale(1.1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--drift-x), 45px) rotate(var(--rot)) scale(0.3);
+            }
+        }
+
+    </style>
+
+    <!--
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠋⢉⣤⣌⡉⠻⡿⠟⠋⢉⣉⣁⠉⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⡿⠛⠉⠙⠛⠛⠿⣿⣿⠿⠿⠿⠟⠛⠁⣰⣿⣿⣿⣿⣄⠄⣴⣾⣿⣿⣿⣷⠄⢿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⠄⣰⣿⣿⣷⣶⣤⣄⣀⣤⣴⣶⣶⡆⢰⣿⣿⡿⢋⣉⠛⢀⣙⠛⠿⠿⠟⠛⠄⠸⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⡇⠄⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⢸⣿⣿⣧⡘⠃⣾⣿⣿⣿⡄⢲⣿⣿⣷⡄⠸⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣇⠄⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⡈⠻⠿⠿⠟⡀⢿⣿⣿⣿⠃⣴⢸⣿⣿⡇⢠⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⡀⢀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣶⣿⣿⣦⣭⣍⠡⣶⣶⣾⣿⠟⠄⢸⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⠄⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣌⣙⣉⣡⣾⣧⠈⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⠃⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠂⠘⠛⠛⠛⣿⣿⣿
+⣿⣿⣿⣿⣿⠄⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠋⠙⣿⣿⣿⣿⣦⣶⡆⢰⣾⣿⣿⣿⣿⣿
+⣿⣿⣏⣉⣉⡀⠈⣉⣙⣿⣿⣿⡏⠄⠈⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⣀⣀⣿⣿⣿⣿⣿⣉⠁⠈⠙⠛⢻⣿⣿⣿
+⣿⣿⣿⣿⣿⡧⠄⠿⣿⣿⣿⣿⣧⣤⣴⣿⣿⣿⣿⡿⠛⣉⣉⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠄⣾⣿⣿⣿⣿⣿⣿
+⣿⣿⠟⢉⣠⣤⣤⣤⣄⣈⠙⠻⢿⣿⣿⣿⣿⣿⣿⣿⣌⣉⣉⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠆⢀⣀⠉⠛⢿⣿⣿⣿⣿
+⣿⠃⣴⣿⣿⣿⣿⣿⣿⣿⣿⣦⣄⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠟⠁⣠⡾⠛⠛⣿⣿⣿⣿⣿⣿
+⠏⣀⠙⠛⢋⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄⠙⢿⣿⣿⣿⣿⣿⣿⡿⠿⠿⠿⠛⠋⠉⢁⣠⣴⣾⠿⠄⢠⣴⣿⣿⣿⣿⣿⣿
+⡀⢿⣿⣧⡈⢿⣿⣿⣿⢿⣿⣿⣿⣿⣿⣦⠄⣀⣀⠄⢀⣤⣤⣤⣄⣀⠄⣠⡄⢸⡿⢛⣫⣵⣾⡆⠈⢿⣿⣿⠟⠿⣿⣿
+⣷⣤⣌⢸⣷⣤⡉⠉⣁⡀⠻⠿⣿⠿⠟⠁⣠⣿⡏⢰⣿⣿⣿⣿⣿⣿⣿⣿⣧⡀⠘⢛⣛⣛⣛⣛⠄⠘⣛⣻⠄⠄⠄⢹
+⣿⣿⣿⣦⣉⣉⠁⢸⣿⣿⣶⡄⢠⣤⣶⣾⣿⣿⣿⣄⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⢸⣿⣿⣿⣿⠇⠄⣿⣿⣀⣀⣤⣾
+⣿⣿⣿⣿⣿⠋⣄⡈⠙⠛⠋⣠⠿⢿⣿⣿⣿⣿⣿⣿⣷⣄⡙⠻⠿⣿⣿⣿⣿⣿⠏⣸⣿⣿⡿⠋⠄⣼⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣄⠙⠛⠓⠶⣿⣧⠄⠈⠄⣹⣿⣿⣿⣿⣿⣿⣿⣷⣶⣤⣌⡉⢉⣡⣦⠹⠿⠋⣀⣴⣾⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⡇⢸⡇⢠⡄⠻⣧⣤⣾⣿⣿⣟⠄⠙⠛⣿⣿⣿⣿⣿⣿⣇⠸⣿⣿⠁⠰⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⡇⢸⣧⠸⣿⣦⣈⠙⠻⠿⠿⣿⣄⣀⣴⣿⣿⡏⠄⠙⠙⢿⡄⣿⣿⡀⢀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⠘⢿⡄⠻⣿⣿⣿⣷⣶⣦⣌⠛⠿⣿⣿⣿⣿⣄⣠⣴⣿⣇⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣷⡈⠻⣦⠙⢿⣿⣿⣿⣿⣿⣷⣶⣶⣤⣤⡄⢉⠛⠿⠿⠏⣰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣌⠑⠄⠙⠿⣿⣿⣿⣿⣿⣿⣿⡿⢀⣼⣿⣶⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣦⣄⣉⣛⠛⠛⢛⣋⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+-->
+
+</head>
+<body>
+<!-- Folhas secas a cair -->
+    <div class="leaf" style="left: 12%; animation-duration: 14s;"><i class="fa-solid fa-leaf"></i></div>
+    <div class="leaf" style="left: 38%; animation-duration: 19s; animation-delay: 3s;"><i class="fa-solid fa-leaf"></i></div>
+    <div class="leaf" style="left: 72%; animation-duration: 16s; animation-delay: 1s;"><i class="fa-solid fa-leaf"></i></div>
+    <div class="leaf" style="left: 88%; animation-duration: 21s; animation-delay: 5s;"><i class="fa-solid fa-leaf"></i></div>
+    <div class="leaf" style="left: 22%; animation-duration: 17s; animation-delay: 2s;"><i class="fa-solid fa-leaf"></i></div>
+    
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="fade-in">
+            <a href="#" class="logo">&lt;ketely <span>hornns </span>&gt;</a>
+            <a href="#contacto" class="cv-btn"><i class="fa-solid fa-file-arrow-down"></i> Currículo</a>
+        </header>
+
+        <!-- Secção Principal (Hero) com efeito de escrita -->
+        <div class="hero fade-in">
+          <div class="profile-pic-container">
+                <img src="minha-foto.webp.webp" alt="Ketely Hornns" class="profile-pic">
+            </div>
+            <span class="badge">Olá, Mundo!</span>
+            <h1>Sou <span id="typed-text"></span><span class="typed-cursor">|</span></h1>
+            <p>Estudante de Engenharia de Software. Transformo lógica em código limpo, estruturado e focado em soluções reais e experiências marcantes.</p>
+            
+            <div class="hero-buttons">
+                <a href="#projetos" class="btn-primary">Ver Projetos <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- Quem Sou Eu (Estilo Editorial / Referência) -->
+        <section class="about-section fade-in">
+            <!-- Coluna da Esquerda: Textos e Título -->
+            <div class="about-left">
+                <span class="small-tag">— Quem Sou Eu</span>
+                <h2>Sistemas, <span>ideias</span> & evolução</h2>
+                <p>Minha jornada na tecnologia é movida pela curiosidade e pela busca constante por evolução. Foco os meus estudos em arquitetura de software, desenvolvimento backend com Java e Spring Boot, e boas práticas de programação.</p>
+                <p>Acredito que um bom código vai para além de funcionar: ele deve ser limpo, legível, testável e estruturado para resolver problemas reais com elegância.</p>
+
+                <!-- Blocos de Estatísticas Estilo Referência -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">3º</div>
+                        <div class="stat-label">Ano de Engenharia</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Tecnologias</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Projetos Académicos</div>
+                    </div>
+                   <div class="stat-card">
+                        <div class="stat-number">🚀</div>
+                        <div class="stat-label">Em Evolução</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna da Direita: Cartão de Formação e Trajetória -->
+            <div class="about-right">
+                <div class="card">
+                    <div class="formation-title">
+                        <i class="fa-solid fa-graduation-cap">⁠</i> Formação & Trajetória
+                    </div>
+
+                    <div class="formation-item">
+                        <div class="formation-icon">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div class="formation-details">
+                            <h3>Engenharia de Software</h3>
+                            <p>UniCesumar · Ponta Grossa<br>Cursando · 3º Ano / 5º Semestre</p>
+                        </div>
+                    </div>
+
+                    <div class="formation-item">
+                        <div class="formation-icon">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <div class="formation-details">
+                            <h3>Desenvolvimento & Tech</h3>
+                            <p>Projetos em Java, Spring Boot, JUnit 5 e Arquitetura de Sistemas</p>
+                        </div>
+                    </div>
+
+                    <div class="formation-item">
+                        <div class="formation-icon">
+                            <i class="fa-solid fa-code-branch"></i>
+                        </div>
+                        <div class="formation-details">
+                            <h3>Prática de Código</h3>
+                            <p>APIs REST, Bases de Dados SQL/SQLite e Versionamento com Git</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       <!-- Stack Tecnológica Interativa -->
+        <section class="fade-in">
+            <h2 class="section-title">Stack <span>Tecnológica</span></h2>
+            <div class="card">
+                <p style="margin-bottom: 12px; font-size: 0.9rem;"> Tecnologias que fazem parte da minha rotina de estudos e projetos:</p>
+                <div class="tags">
+                    <span class="tag" onclick="mostrarTech('java')">Java</span>
+                    <span class="tag" onclick="mostrarTech('spring')">Spring Boot</span>
+                    <span class="tag" onclick="mostrarTech('c')">C</span>
+                    <span class="tag" onclick="mostrarTech('sql')">SQL / SQLite</span>
+                    <span class="tag" onclick="mostrarTech('junit')">JUnit 5</span>
+                    <span class="tag" onclick="mostrarTech('git')">Git & GitHub</span>
+                    <span class="tag" onclick="mostrarTech('postman')">Postman</span>
+                </div>
+                <!-- Caixa onde a informação da tecnologia vai aparecer -->
+                <div id="techInfo" class="tech-info-box">
+                    Clica numa tecnologia acima para veres os detalhes.
+                </div>
+            </div>
+        </section>
+
+        <!-- Projetos em Destaque -->
+        <section id="projetos" class="fade-in">
+            <h2 class="section-title">Projetos em <span>Destaque</span></h2>
+            
+            <div class="card">
+               <div style="font-size: 1.8rem; color: var(--accent-color); margin-bottom: 12px;">
+    <i class="fa-solid fa-code"></i>
+</div>
+                <h3>API REST com Spring Boot</h3>
+                <p>Projeto prático desenvolvido na disciplina de POO (UniCesumar), implementando endpoints RESTful em Spring Boot, persistência em SQLite e validação via Postman.</p>
+                <div class="tags">
+                    <span class="tag">Java</span>
+                    <span class="tag">Spring Boot</span>
+                    <span class="tag">JUnit 5</span>
+                </div>
+               <a href="https://github.com/QAKarotto/unicesumar-poo/pull/254" target="_blank" class="project-link">Ver no GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+
+           <div class="card">
+                <div style="font-size: 1.8rem; color: var(--accent-color); margin-bottom: 12px;">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <h3>Estruturas de Dados em C</h3>
+                <p>Implementações práticas de algoritmos e gestão de memória utilizando ponteiros, listas encadeadas circulares e tabelas hash.</p>
+                <div class="tags">
+                    <span class="tag">Linguagem C</span>
+                    <span class="tag">Algoritmos</span>
+                    <span class="tag">Ponteiros</span>
+                </div>
+                <a href="https://github.com/khornns-pixel/Listas-encadeadas-e-playlist-circular" target="_blank" class="project-link">
+                    Ver no GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Assistente Virtual Flutuante -->
+        <div class="chat-widget">
+            <div class="chat-box" id="chatBox">
+                <div class="chat-header">
+                    <span><i class="fa-solid fa-robot"></i> KetBot · Assistente</span>
+                    <i class="fa-solid fa-xmark chat-close" onclick="toggleChat()"></i>
+                </div>
+                <div class="chat-messages" id="chatText">
+               <p style="color: #2b1d18; font-weight: 500;">Olá! Sou a assistente virtual da Ketely. Escolhe uma opção abaixo para saberes mais:</p>
+                </div>
+                <div class="chat-options">
+                    <button class="chat-option-btn" onclick="responderChat('sobre')">👩‍💻 O que a diva estuda?</button>
+                    <button class="chat-option-btn" onclick="responderChat('tech')">⚡ Quais as tecnologias?</button>
+                    <button class="chat-option-btn" onclick="responderChat('contacto')">💬 Como entrar em contato?</button>
+                </div>
+            </div>
+            <button class="chat-btn" onclick="toggleChat()">
+                <i class="fa-solid fa-robot"></i>
+            </button>
+        </div>
+
+       <!-- Rodapé -->
+    <footer class="fade-in">
+        <div class="footer-logo">< ketely hornns<span> ☾⋆</span> ></div>
+        
+        <div class="footer-links">
+            <a href="https://github.com/khornns-pixel" target="_blank">
+                <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="https://instagram.com/ketely_hornns" target="_blank">
+                <i class="fa-brands fa-instagram"></i> Instagram
+            </a>
+        </div>
+
+        <p class="footer-copy">© 2026 Ketely Hornns. Todos os direitos reservados.</p>
+        
+    </footer>
+    </div>
+
+    <!-- Script JavaScript para o efeito de escrita e assistente -->
+    <script>
+        // Efeito de máquina de escrever para o nome
+        const palavras = ["Ketely Hornns"];
+        let i = 0;
+        let j = 0;
+        let currentWord = "";
+        let isDeleting = false;
+
+       function type() {
+            currentWord = palavras[i];
+            if (isDeleting) {
+                document.getElementById("typed-text").textContent = currentWord.substring(0, j-1);
+                j--;
+                if (j == 0) {
+                    isDeleting = false;
+                    i++;
+                    if (i == palavras.length) {
+                        i = 0;
+                    }
+                }
+            } else {
+                document.getElementById("typed-text").textContent = currentWord.substring(0, j+1);
+                j++;
+                if (j == currentWord.length) {
+                    isDeleting = true;
+                    setTimeout(type, 2000);
+                    return;
+                }
+            }
+            setTimeout(type, isDeleting ? 200 : 350);
+        }
+
+        // Iniciar o efeito de escrita quando a página carregar
+        window.onload = function() {
+            type();
+        };
+
+        // Controlar o assistente virtual flutuante
+        function toggleChat() {
+            const box = document.getElementById('chatBox');
+            box.classList.toggle('active');
+        }
+
+        function responderChat(tipo) {
+            const texto = document.getElementById('chatText');
+            if (tipo === 'sobre') {
+                texto.innerHTML = "<strong>Ketely:</strong> É estudante de Engenharia de Software na UniCesumar, focada em criar soluções lógicas e eficientes!";
+            } else if (tipo === 'tech') {
+                texto.innerHTML = "<strong>Techs principais:</strong> Java, Spring Boot, SQL, JUnit 5, C e Git & GitHub.";
+            } else if (tipo === 'contacto') {
+                texto.innerHTML = "<strong>Contacto:</strong> Pode enviar mensagem ou ver os perfis oficiais no Instagram e GitHub.";
+            }
+        }
+
+        // Função para mostrar detalhes das tecnologias ao clicar
+        function mostrarTech(tech) {
+            const box = document.getElementById('techInfo');
+            box.classList.add('active');
+            
+            if (tech === 'java') {
+                box.innerHTML = "<strong>Java:</strong> Linguagem principal nos meus estudos de POO (Programação Orientada a Objetos), aplicada na criação de classes, domínios robustos e lógica de backend.";
+            } else if (tech === 'spring') {
+                box.innerHTML = "<strong>Spring Boot:</strong> Utilizado no desenvolvimento de APIs RESTful estruturadas, gerindo endpoints, controladores e injeção de dependências.";
+            } else if (tech === 'c') {
+                box.innerHTML = "<strong>C:</strong> Focado em algoritmos estruturados, gestão manual de memória, ponteiros e estruturas de dados como listas ligadas e tabelas hash.";
+            } else if (tech === 'sql') {
+                box.innerHTML = "<strong>SQL / SQLite:</strong> Modelagem de dados relacional (MER/DER), escrita de consultas e persistência integrada via JDBC.";
+            } else if (tech === 'junit') {
+                box.innerHTML = "<strong>JUnit 5:</strong> Aplicação de testes unitários automatizados para garantir a estabilidade e a qualidade do código de backend.";
+            } else if (tech === 'git') {
+                box.innerHTML = "<strong>Git & GitHub:</strong> Controlo de versões diário, organização de branches, Pull Requests e documentação de projetos académicos.";
+            } else if (tech === 'postman') {
+                box.innerHTML = "<strong>Postman:</strong> Ferramenta essencial para testes de requisições HTTP, validação de rotas e verificação de payloads em APIs REST.";
+            }
+        }
+
+    </script>
+<script>
+        let lastFlowerTime = 0;
+
+        document.addEventListener('mousemove', function(e) {
+            const now = Date.now();
+            if (now - lastFlowerTime < 45) return;
+            lastFlowerTime = now;
+
+            const flower = document.createElement('span');
+            flower.className = 'cursor-flower';
+            
+            // Mistura florzinhas delicadas com pequenos brilhos (sparkles)
+            const shapes = ['✿', '❀', '❁', '✦', '✧'];
+            flower.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+            
+            flower.style.left = e.clientX + 'px';
+            flower.style.top = e.clientY + 'px';
+
+            const driftX = (Math.random() - 0.5) * 55 + 'px';
+            const rot = (Math.random() * 240 - 120) + 'deg';
+            flower.style.setProperty('--drift-x', driftX);
+            flower.style.setProperty('--rot', rot);
+
+            // Tons rosados, dourados e champanhe que brilham no fundo escuro
+            const colors = ['#f4acb7', '#ffccd5', '#e5989b', '#ffd166', '#fff0f3'];
+            flower.style.color = colors[Math.floor(Math.random() * colors.length)];
+            flower.style.fontSize = (Math.random() * 8 + 10) + 'px';
+
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 1300);
+        });
+    </script>
+</body>
+</html>
